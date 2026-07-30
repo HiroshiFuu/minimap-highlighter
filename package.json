@@ -1,0 +1,106 @@
+{
+  "name": "minimap-selection-highlighter",
+  "displayName": "Selection Highlighter",
+  "description": "像荧光笔一样固定高亮选中文本，并在 minimap 右侧的 overview ruler 上显示彩色刻度。颜色可配置。",
+  "version": "0.0.3",
+  "publisher": "local",
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "icon": "icon.png",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://example.com/minimap-selection-highlighter.git"
+  },
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "selectionHighlighter.highlight",
+        "title": "高亮选中文本",
+        "category": "Selection Highlighter"
+      },
+      {
+        "command": "selectionHighlighter.clearUnderCursor",
+        "title": "清除光标处高亮",
+        "category": "Selection Highlighter"
+      },
+      {
+        "command": "selectionHighlighter.clearAll",
+        "title": "清除当前文件全部高亮",
+        "category": "Selection Highlighter"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "selectionHighlighter.highlight",
+        "key": "ctrl+alt+h",
+        "when": "editorTextFocus"
+      },
+      {
+        "command": "selectionHighlighter.clearAll",
+        "key": "ctrl+alt+shift+h",
+        "when": "editorTextFocus"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "selectionHighlighter.highlight",
+          "when": "editorHasSelection",
+          "group": "9_highlight@1"
+        },
+        {
+          "command": "selectionHighlighter.clearUnderCursor",
+          "group": "9_highlight@2"
+        },
+        {
+          "command": "selectionHighlighter.clearAll",
+          "group": "9_highlight@3"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Selection Highlighter",
+      "properties": {
+        "selectionHighlighter.textColor": {
+          "type": "string",
+          "default": "rgba(255, 214, 0, 0.35)",
+          "markdownDescription": "选中文本在**编辑器正文**中的高亮背景色。支持 `rgba()` / `#RRGGBB` / 主题色名。建议用半透明 `rgba` 以免盖住语法着色。"
+        },
+        "selectionHighlighter.minimapColor": {
+          "type": "string",
+          "default": "rgba(255, 214, 0, 0.9)",
+          "markdownDescription": "在 **minimap 右侧的 overview ruler**（滚动条区）上显示的刻度颜色。（注意：VSCode 扩展 API 无法直接给 minimap 本体上色，这里用 overview ruler 刻度作为等效标记。）"
+        },
+        "selectionHighlighter.overviewRulerLane": {
+          "type": "string",
+          "enum": [
+            "Left",
+            "Center",
+            "Right",
+            "Full"
+          ],
+          "default": "Full",
+          "markdownDescription": "overview ruler 刻度所占的位置/宽度。`Full` 为整条最显眼。"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "patch": "vsce package patch",
+    "package": "vsce package",
+    "publish": "vsce publish"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.75.0",
+    "@vscode/vsce": "^3.0.0"
+  }
+}
